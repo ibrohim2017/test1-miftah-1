@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        input {
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>إسم</th>
+                <th>لقب</th>
+                <th>الدولة</th>
+                <th>المدينة</th>
+                <th>الهوايات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><input type="text" class="input1"></td>
+                <td><input type="text" class="input2"></td>
+                <td><input type="text" class="input3"></td>
+                <td><input type="text" class="input4"></td>
+                <td><input type="text" class="input5"></td>
+            </tr>
+        </tbody>
+    </table>
+    <button onclick="tekshir()">Tekshir</button>
+
+    <script>
+        function tekshir() {
+            const inputs = document.querySelectorAll("input");
+
+            // 1️⃣ Bo‘sh inputlarni tekshirish
+            for (let input of inputs) {
+                if (input.value.trim() === "") {
+                    alert("Iltimos, barchasini to‘ldiring");
+                    return;
+                }
+            }
+
+            // 2️⃣ To‘g‘ri javoblar
+            const togriJavoblar = [
+                "عمر",
+                "منير",
+                "ليبيا",
+                "بنغازي",
+                "الرسم والصيد"
+            ];
+
+            // 3️⃣ Tekshirish
+            for (let i = 0; i < inputs.length; i++) {
+                if (inputs[i].value.trim() !== togriJavoblar[i]) {
+                    alert("Xato ❌");
+                    return;
+                }
+            }
+
+            // 4️⃣ Hammasi to‘g‘ri bo‘lsa
+            alert("Barchasi to‘g‘ri ✅");
+        }
+    </script>
+
+
+
+</body>
+
+</html>
